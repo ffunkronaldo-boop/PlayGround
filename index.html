@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07110f" />
+  <meta name="description" content="OPT LEAGUE — high-octane car football. Enter the arena." />
+  <title>OPT LEAGUE — Car Football</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <div id="viewport"><canvas id="game"></canvas></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Opt League home"><span class="brand-mark">O<span>+</span></span><span class="brand-word">OPT<span> LEAGUE</span></span></a>
+      <div class="season"><span class="live-dot"></span> SEASON 04 <i></i> EXHIBITION MATCH</div>
+      <button class="icon-button sound-toggle" id="sound-toggle" aria-label="Toggle sound">♫</button>
+    </header>
+    <section class="scoreboard" aria-label="Match score">
+      <div class="score-team home-team"><span class="team-emblem">O</span><div class="team-label"><small>HOME</small><b>VORTEX</b></div><strong id="home-score">0</strong></div>
+      <div class="match-clock"><span class="clock-live"><i></i> LIVE</span><b id="timer">5:00</b><small>EXHIBITION</small></div>
+      <div class="score-team away-team"><strong id="away-score">0</strong><div class="team-label"><small>AWAY</small><b>ROGUES</b></div><span class="team-emblem">R</span></div>
+    </section>
+    <div class="match-callout" id="callout"><span>◈</span> KICK OFF!</div>
+    <div class="boost-widget"><div class="boost-head"><span>BOOST</span><b id="boost-value">100</b></div><div class="boost-track"><i id="boost-fill"></i></div><div class="boost-foot"><span>HOLD <kbd>SHIFT</kbd></span><span>∞</span></div></div>
+    <div class="speed-widget"><b id="speed-value">0</b><span>KM/H</span></div>
+    <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>DRIVE</span><i></i><kbd>SPACE</kbd><span>JUMP</span><i></i><kbd>SHIFT</kbd><span>BOOST</span></div>
+    <div class="touch-controls" id="touch-controls">
+      <div class="steer-pad"><button data-key="ArrowLeft" aria-label="Steer left">‹</button><button data-key="ArrowRight" aria-label="Steer right">›</button><div class="pad-caption">STEER</div></div>
+      <div class="action-pad"><button class="touch-boost" data-key="Shift" aria-label="Boost">BOOST</button><button class="touch-jump" data-key="Space" aria-label="Jump">↑</button><button class="touch-drive" data-key="ArrowUp" aria-label="Drive">▲</button></div>
+    </div>
+    <div class="pause-shade" id="pause-shade"><div class="pause-card"><span class="eyebrow">MATCH PAUSED</span><h2>TAKE A BREATHER.</h2><button class="primary-button" id="resume">RESUME MATCH <span>→</span></button><button class="text-button" id="restart">RESTART MATCH</button></div></div>
+    <div class="intro-shade" id="intro-shade"><div class="intro-content"><div class="intro-kicker"><span>THE ARENA IS YOURS</span><span>EST. 2024</span></div><h1>CAR<br/><span>FOOTBALL.</span></h1><p>Hit the pitch. Chase glory.<br/>Make every second count.</p><div class="intro-actions"><button class="primary-button" id="play-button">ENTER THE ARENA <span>→</span></button><button class="garage-button" id="garage-button">◈ &nbsp; GARAGE <span>↗</span></button></div><div class="intro-meta"><span><i></i> OFFLINE EXHIBITION</span><span>5 MIN MATCH</span><span>1V1 • AI OPPONENT</span></div></div><div class="intro-art-label"><span>01 / 04</span><span>VORTEX GT // SERIES X</span></div></div>
+    <section class="garage-panel" id="garage-panel" aria-hidden="true"><button class="garage-close" id="garage-close">×</button><span class="eyebrow">YOUR MACHINE</span><h2>THE GARAGE</h2><div class="garage-car-name">VORTEX GT <span>01</span></div><p>Lightweight chassis. All-out acceleration.</p><div class="paint-label">BODY FINISH <span>CHOOSE YOUR COLOR</span></div><div class="swatches"><button class="swatch selected" data-color="#41e6a2" style="--swatch:#41e6a2" aria-label="Mint green"></button><button class="swatch" data-color="#f46f58" style="--swatch:#f46f58" aria-label="Coral"></button><button class="swatch" data-color="#668cff" style="--swatch:#668cff" aria-label="Blue"></button><button class="swatch" data-color="#f2c64e" style="--swatch:#f2c64e" aria-label="Gold"></button></div><div class="garage-stats"><div><span>TOP SPEED</span><b>92 <small>MPH</small></b><i><u style="width:82%"></u></i></div><div><span>ACCELERATION</span><b>★★★★☆</b><i><u style="width:76%"></u></i></div><div><span>HANDLING</span><b>★★★★☆</b><i><u style="width:70%"></u></i></div></div><button class="primary-button garage-play" id="garage-play">TAKE IT TO THE PITCH <span>→</span></button><div class="garage-foot">CUSTOMIZE YOUR RIDE <span>01 / 04</span></div></section>
+    <div class="goal-banner" id="goal-banner"><span>GOAL!</span><b>WHAT A STRIKE.</b></div>
+    <div class="end-shade" id="end-shade"><div class="end-card"><span class="eyebrow">FULL TIME</span><h2 id="end-title">VICTORY.</h2><div class="final-score"><span>VORTEX</span><b id="final-score">0 — 0</b><span>ROGUES</span></div><p>THE ARENA WILL REMEMBER THAT ONE.</p><button class="primary-button" id="play-again">PLAY AGAIN <span>→</span></button></div></div>
+    <button class="pause-button" id="pause-button" aria-label="Pause match"><span></span><span></span></button>
+    <div class="loading" id="loading"><div class="loading-mark">O<span>+</span></div><span>BUILDING THE ARENA</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
